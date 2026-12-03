@@ -73,14 +73,26 @@ def main():
         dest = OUT/"articles"/meta["slug"]; dest.mkdir(parents=True, exist_ok=True)
         (dest/"index.html").write_text(page, encoding="utf-8")
         articles.append(meta)
+    pages = []
     for src in sorted((CONTENT/"pages").glob("*.md")):
         meta, body = parse_front(src.read_text(encoding="utf-8"))
+        pages.append(meta)
         page = base.replace("{{title}}", meta.get("title","")).replace("{{description}}", meta.get("title","")).replace("{{body}}", md(body))
         dest = OUT/meta["slug"]; dest.mkdir(parents=True, exist_ok=True)
         (dest/"index.html").write_text(page, encoding="utf-8")
     items = "\n".join(f'<li><a href="/articles/{a["slug"]}/">{html.escape(a.get("title",""))}</a> <small>{a.get("date","")}</small></li>' for a in articles)
     index_body = "<h1>記事一覧</h1>\n<ul>\n"+items+"\n</ul>"
     (OUT/"index.html").write_text(base.replace("{{title}}","トップ").replace("{{description}}","Muse活用ログ").replace("{{body}}", index_body), encoding="utf-8")
+    SITE = "https://muse-katsuyo-blog.mujindo-shop.workers.dev"
+    urls = [(f"{SITE}/", max((a.get("date","") for a in articles), default=""))]
+    urls += [(f"{SITE}/articles/{a['slug']}/", a.get("date","")) for a in articles]
+    urls += [(f"{SITE}/{p['slug']}/", "") for p in pages]
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for loc, lastmod in urls:
+        sm.append(f"<url><loc>{loc}</loc>" + (f"<lastmod>{lastmod}</lastmod>" if lastmod else "") + "</url>")
+    sm.append("</urlset>")
+    (OUT/"sitemap.xml").write_text("\n".join(sm), encoding="utf-8")
+    (OUT/"robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
     print(f"built {len(articles)} articles")
 
 if __name__ == "__main__": main()
