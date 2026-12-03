@@ -60,7 +60,8 @@ def render(template, **kw):
 def main():
     if OUT.exists(): shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
-    shutil.copy(STATIC/"style.css", OUT/"style.css")
+    for f in sorted(STATIC.iterdir()):
+        if f.is_file(): shutil.copy(f, OUT/f.name)
     base = (TEMPLATES/"base.html").read_text(encoding="utf-8")
     articles = []
     for src in sorted((CONTENT/"articles").glob("*.md")):
