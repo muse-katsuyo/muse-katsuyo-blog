@@ -1,15 +1,118 @@
-:root{--ink:#222;--muted:#666;--line:#ddd;--accent:#b45309;--pr-bg:#fff7ed}
+:root{
+  --paper:#faf6ec;
+  --card:#fffdf8;
+  --ink:#232323;
+  --muted:#6f6a5e;
+  --line:#e6dcc4;
+  --accent:#b45309;
+  --accent-soft:#fdf0dc;
+  --quote-bg:#f6f1e1;
+  --code-bg:#efe8d5;
+  --pre-bg:#29241d;
+  --pre-ink:#f3ecdc;
+  --pr-bg:#fff7ed;
+}
 *{box-sizing:border-box}
-body{margin:0 auto;max-width:760px;padding:0 16px 48px;color:var(--ink);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.85}
-a{color:var(--accent)}
-.site-header{padding:28px 0 16px;border-bottom:1px solid var(--line)}
-.site-name{font-size:1.6rem;font-weight:700;color:var(--ink);text-decoration:none}
-.site-tagline{color:var(--muted);font-size:.9rem;margin:.4em 0}
-nav a{margin-right:14px;font-size:.92rem}
-.pr-disclosure{background:var(--pr-bg);border:1px solid #fed7aa;padding:10px 14px;border-radius:8px;font-size:.92rem}
-.meta{color:var(--muted);font-size:.88rem}
-.ad-slot{border:1px dashed var(--accent);padding:12px 14px;border-radius:8px;margin:20px 0}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0 auto;max-width:760px;padding:0 20px 56px;
+  background:var(--paper);color:var(--ink);
+  font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  font-size:17px;line-height:1.9;letter-spacing:.02em;
+}
+::selection{background:#f3d9ab}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:2px dashed var(--accent);outline-offset:2px}
+
+/* header */
+.site-header{padding:34px 0 18px;border-bottom:2px solid var(--line);margin-bottom:36px}
+.site-name{font-size:1.7rem;font-weight:800;color:var(--ink);text-decoration:none;letter-spacing:.04em}
+.site-name::before{content:"";display:inline-block;width:.62em;height:.62em;background:var(--accent);border-radius:2px;margin-right:.35em}
+.site-tagline{color:var(--muted);font-size:.9rem;margin:.5em 0 1em;line-height:1.7}
+.site-header nav{display:flex;flex-wrap:wrap;gap:8px}
+.site-header nav a{
+  color:var(--ink);text-decoration:none;font-size:.88rem;font-weight:600;
+  border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 14px;
+  transition:background .15s ease,border-color .15s ease;
+}
+.site-header nav a:hover{background:var(--accent-soft);border-color:var(--accent)}
+
+/* hero (top page) */
+.hero{margin:6px 0 30px}
+.hero .hero-label{color:var(--accent);font-size:.8rem;font-weight:700;letter-spacing:.28em;margin:0 0 6px}
+.hero h1{font-size:2rem;line-height:1.4;margin:0 0 10px;letter-spacing:.03em}
+.hero p{color:var(--muted);margin:0;font-size:.98rem}
+
+/* article cards */
+.post-list{display:flex;flex-direction:column;gap:18px}
+.post-card{
+  position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:20px 22px;transition:box-shadow .15s ease,transform .15s ease;
+}
+.post-card:hover{box-shadow:0 6px 20px rgba(120,90,20,.10);transform:translateY(-2px)}
+.post-card .card-meta{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.post-card time{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+.post-card h2{font-size:1.18rem;line-height:1.55;margin:0 0 8px}
+.post-card h2 a{color:var(--ink);text-decoration:none}
+.post-card h2 a::after{content:"";position:absolute;inset:0}
+.post-card .excerpt{
+  color:var(--muted);font-size:.92rem;line-height:1.75;margin:0;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.chip{
+  display:inline-block;background:var(--accent-soft);color:var(--accent);
+  font-size:.76rem;font-weight:700;border-radius:999px;padding:2px 11px;line-height:1.6;
+}
+.empty-note{color:var(--muted)}
+
+/* article body */
+article h1{font-size:1.9rem;line-height:1.45;margin:.2em 0 .5em;letter-spacing:.02em}
+.meta{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.88rem;margin:0 0 22px}
+article h2{
+  font-size:1.42rem;line-height:1.5;letter-spacing:.02em;
+  margin:2.1em 0 .8em;padding:.12em 0 .3em .55em;
+  border-left:5px solid var(--accent);border-bottom:1px solid var(--line);
+}
+article h3{font-size:1.18rem;line-height:1.5;margin:1.7em 0 .6em}
+article h3::before{content:"";display:inline-block;width:.5em;height:.5em;background:var(--accent);border-radius:1px;margin-right:.45em;vertical-align:.08em}
+article p{margin:0 0 1.25em}
+article ul{margin:0 0 1.25em;padding-left:1.4em}
+article li{margin-bottom:.35em}
+article li::marker{color:var(--accent)}
+blockquote{
+  background:var(--quote-bg);border-left:4px solid #d8c69c;border-radius:0 10px 10px 0;
+  margin:0 0 1.25em;padding:12px 18px;color:#4a463c;
+}
+code{background:var(--code-bg);padding:.12em .4em;border-radius:5px;font-size:.92em}
+pre{background:var(--pre-bg);color:var(--pre-ink);padding:16px 18px;overflow:auto;border-radius:12px;line-height:1.7}
+pre code{background:transparent;padding:0;color:inherit}
+hr{border:none;border-top:1px solid var(--line);margin:2em 0}
+
+/* notices and boxes */
+.pr-disclosure{
+  background:var(--pr-bg);border:1px solid #fed7aa;border-left:5px solid var(--accent);
+  padding:10px 14px;border-radius:10px;font-size:.92rem;margin:0 0 14px;
+}
+.ad-slot{border:1px dashed var(--accent);padding:12px 14px;border-radius:10px;margin:20px 0;background:var(--card)}
 .ad-slot::before{content:"広告";font-size:.75rem;color:var(--accent);display:block}
-footer{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;color:var(--muted);font-size:.88rem}
-code{background:#f3f4f6;padding:.1em .35em;border-radius:4px}
-pre{background:#f3f4f6;padding:12px;overflow:auto;border-radius:8px}
+.x-follow{background:var(--accent-soft);border-radius:12px;padding:16px 20px;margin-top:40px}
+.x-follow p{margin:0;font-size:.95rem}
+
+/* footer */
+footer{border-top:2px solid var(--line);margin-top:56px;padding-top:20px;color:var(--muted);font-size:.88rem;line-height:1.8}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:10px}
+footer nav a{color:var(--muted)}
+
+/* small screens */
+@media (max-width:640px){
+  body{font-size:16px;padding:0 16px 44px}
+  .site-header{padding:24px 0 14px;margin-bottom:26px}
+  .site-name{font-size:1.45rem}
+  .hero h1{font-size:1.6rem}
+  article h1{font-size:1.55rem}
+  article h2{font-size:1.28rem}
+  .post-card{padding:16px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  .post-card,.site-header nav a{transition:none}
+}

@@ -80,12 +80,32 @@ def main():
         page = base.replace("{{title}}", meta.get("title","")).replace("{{description}}", meta.get("title","")).replace("{{body}}", md(body))
         dest = OUT/meta["slug"]; dest.mkdir(parents=True, exist_ok=True)
         (dest/"index.html").write_text(page, encoding="utf-8")
-    items = "\n".join(f'<li><a href="/articles/{a["slug"]}/">{html.escape(a.get("title",""))}</a> <small>{a.get("date","")}</small></li>' for a in articles)
-    index_body = "<h1>記事一覧</h1>\n<ul>\n"+items+"\n</ul>"
+    CATEGORY_SLUGS = {"活用案":"katsuyo-an","仕組みと安全":"shikumi","始め方":"hajimekata","道具と学び":"dougu"}
+    def card(a):
+        return (f'<article class="post-card"><div class="card-meta">'
+                f'<span class="chip">{html.escape(a.get("category_label",""))}</span>'
+                f'<time>{a.get("date","")}</time></div>'
+                f'<h2><a href="/articles/{a["slug"]}/">{html.escape(a.get("title",""))}</a></h2>'
+                f'<p class="excerpt">{html.escape(a.get("description",""))}</p></article>')
+    ordered = sorted(articles, key=lambda a: a.get("date",""), reverse=True)
+    cards = "\n".join(card(a) for a in ordered)
+    hero = ('<section class="hero"><p class="hero-label">MUSE KATSUYO LOG</p>'
+            '<h1>Museの活用を、初心者向けに。</h1>'
+            '<p>MetaのAIアシスタント Muse の活用案と仕組みを、公開事例と公式情報をもとに解説します。</p></section>')
+    index_body = hero + '\n<div class="post-list">\n' + cards + "\n</div>"
     (OUT/"index.html").write_text(base.replace("{{title}}","トップ").replace("{{description}}","Muse活用ログ").replace("{{body}}", index_body), encoding="utf-8")
+    for label, cslug in CATEGORY_SLUGS.items():
+        cat_articles = [a for a in ordered if a.get("category_label","") == label]
+        if cat_articles:
+            cbody = f"<h1>{label}</h1>\n" + '<div class="post-list">\n' + "\n".join(card(a) for a in cat_articles) + "\n</div>"
+        else:
+            cbody = f"<h1>{label}</h1>\n" + '<p class="empty-note">このカテゴリの記事はまだありません。</p>'
+        dest = OUT/"category"/cslug; dest.mkdir(parents=True, exist_ok=True)
+        (dest/"index.html").write_text(base.replace("{{title}}", label).replace("{{description}}", f"Muse活用ログのカテゴリ「{label}」の記事一覧").replace("{{body}}", cbody), encoding="utf-8")
     SITE = "https://muse-katsuyo-blog.mujindo-shop.workers.dev"
     urls = [(f"{SITE}/", max((a.get("date","") for a in articles), default=""))]
     urls += [(f"{SITE}/articles/{a['slug']}/", a.get("date","")) for a in articles]
+    urls += [(f"{SITE}/category/{s}/", "") for s in CATEGORY_SLUGS.values()]
     urls += [(f"{SITE}/{p['slug']}/", "") for p in pages]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for loc, lastmod in urls:
