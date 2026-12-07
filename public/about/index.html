@@ -11,8 +11,10 @@
 <meta property="og:description" content="運営者情報">
 <meta property="og:image" content="https://muse-katsuyo-blog.mujindo-shop.workers.dev/ogp.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muse-katsuyo-blog.mujindo-shop.workers.dev/ogp.png">
 <meta name="twitter:site" content="@muse_katsuyo">
 <link rel="stylesheet" href="/style.css">
+<link rel="alternate" type="application/rss+xml" title="Muse活用ログ" href="/feed.xml">
 </head>
 <body>
 <header class="site-header">
@@ -25,6 +27,11 @@
     <a href="/category/dougu/">道具と学び</a>
     <a href="/about/">運営者情報</a>
   </nav>
+  <div class="font-size" role="group" aria-label="文字サイズ">
+    <span>文字サイズ</span>
+    <button type="button" data-font-size="normal" aria-pressed="true">標準</button>
+    <button type="button" data-font-size="large" aria-pressed="false">大</button>
+  </div>
 </header>
 <main>
 <h1>運営者情報</h1>
@@ -34,9 +41,9 @@
 <li>連絡先：Xアカウント「Muse活用ログ」（@muse_katsuyo）までお願いします</li>
 <li>関連アカウント：X「Muse活用ログ」（@muse_katsuyo）</li>
 </ul>
-<h2>このサイトについて</h2>
+<h2 id="このサイトについて">このサイトについて</h2>
 <p>MetaのAIアシスタント Muse をはじめとするAIツールの活用方法を、初心者向けに解説する個人ブログです。公開されている活用事例や公式の仕組みをもとに、「こんな頼み方ができます」という活用案の形で紹介しています。体験していないことを体験したように書くことはしません。</p>
-<h2>広告について</h2>
+<h2 id="広告について">広告について</h2>
 <p>当サイトにはアフィリエイト広告が含まれます。各記事の冒頭に「この記事にはプロモーション（広告）が含まれます」と表示しています。</p>
 </main>
 <footer>
@@ -44,9 +51,12 @@
     <a href="/privacy/">プライバシーポリシー</a>
     <a href="/disclaimer/">免責事項</a>
     <a href="/about/">運営者情報</a>
+    <a href="/feed.xml">RSS</a>
   </nav>
   <p>当サイトは、Amazonアソシエイト・プログラム等の参加を予定しています（詳細はプライバシーポリシーをご覧ください）。</p>
   <p>&copy; Muse活用ログ</p>
 </footer>
+<button id="back-to-top" type="button" aria-label="トップに戻る">↑ トップへ</button>
+<script src="/site.js" defer></script>
 </body>
 </html>

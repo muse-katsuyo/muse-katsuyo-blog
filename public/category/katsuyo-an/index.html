@@ -11,8 +11,10 @@
 <meta property="og:description" content="Muse活用ログのカテゴリ「活用案」の記事一覧">
 <meta property="og:image" content="https://muse-katsuyo-blog.mujindo-shop.workers.dev/ogp.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muse-katsuyo-blog.mujindo-shop.workers.dev/ogp.png">
 <meta name="twitter:site" content="@muse_katsuyo">
 <link rel="stylesheet" href="/style.css">
+<link rel="alternate" type="application/rss+xml" title="Muse活用ログ" href="/feed.xml">
 </head>
 <body>
 <header class="site-header">
@@ -25,6 +27,11 @@
     <a href="/category/dougu/">道具と学び</a>
     <a href="/about/">運営者情報</a>
   </nav>
+  <div class="font-size" role="group" aria-label="文字サイズ">
+    <span>文字サイズ</span>
+    <button type="button" data-font-size="normal" aria-pressed="true">標準</button>
+    <button type="button" data-font-size="large" aria-pressed="false">大</button>
+  </div>
 </header>
 <main>
 <h1>活用案</h1>
@@ -40,9 +47,12 @@
     <a href="/privacy/">プライバシーポリシー</a>
     <a href="/disclaimer/">免責事項</a>
     <a href="/about/">運営者情報</a>
+    <a href="/feed.xml">RSS</a>
   </nav>
   <p>当サイトは、Amazonアソシエイト・プログラム等の参加を予定しています（詳細はプライバシーポリシーをご覧ください）。</p>
   <p>&copy; Muse活用ログ</p>
 </footer>
+<button id="back-to-top" type="button" aria-label="トップに戻る">↑ トップへ</button>
+<script src="/site.js" defer></script>
 </body>
 </html>

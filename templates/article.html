@@ -1,8 +1,12 @@
 <article>
+  <nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">トップ</a><span aria-hidden="true">›</span><a href="/category/{{category_slug}}/">{{category_label}}</a><span aria-hidden="true">›</span><span aria-current="page">{{title}}</span></nav>
   <h1>{{title}}</h1>
   <p class="pr-disclosure"><strong>この記事にはプロモーション（広告）が含まれます</strong></p>
-  <p class="meta"><span class="chip">{{category_label}}</span><time>{{date}}</time></p>
+  <p class="meta"><span class="chip">{{category_label}}</span><time>{{date}}</time><span class="reading-time">{{reading_time}}</span></p>
+  {{toc}}
   {{body}}
+  {{related}}
+  <div class="share"><a class="share-x" href="{{share_url}}" target="_blank" rel="noopener">Xでシェアする</a></div>
   <aside class="x-follow">
     <p>この活用案は Xアカウント「Muse活用ログ」（<a href="https://x.com/muse_katsuyo" target="_blank" rel="noopener">@muse_katsuyo</a>）でも短い動画で紹介しています。</p>
   </aside>

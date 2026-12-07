@@ -9,10 +9,12 @@
 <meta property="og:site_name" content="Muse活用ログ">
 <meta property="og:title" content="古い資料の送信をAIが止めた事例の解説｜「連絡帳」を1か所に決める考え方 | Muse活用ログ">
 <meta property="og:description" content="AI同士が直接やり取りできないときに、Notionの「連絡帳」を1か所に決めておくことで、古い資料の送信を止められた公開事例を、仕組みの面から初心者向けに解説します。">
-<meta property="og:image" content="https://muse-katsuyo-blog.mujindo-shop.workers.dev/ogp.png">
+<meta property="og:image" content="https://muse-katsuyo-blog.mujindo-shop.workers.dev/ogp-shared-contact-book-stops-send.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muse-katsuyo-blog.mujindo-shop.workers.dev/ogp-shared-contact-book-stops-send.png">
 <meta name="twitter:site" content="@muse_katsuyo">
 <link rel="stylesheet" href="/style.css">
+<link rel="alternate" type="application/rss+xml" title="Muse活用ログ" href="/feed.xml">
 </head>
 <body>
 <header class="site-header">
@@ -25,44 +27,59 @@
     <a href="/category/dougu/">道具と学び</a>
     <a href="/about/">運営者情報</a>
   </nav>
+  <div class="font-size" role="group" aria-label="文字サイズ">
+    <span>文字サイズ</span>
+    <button type="button" data-font-size="normal" aria-pressed="true">標準</button>
+    <button type="button" data-font-size="large" aria-pressed="false">大</button>
+  </div>
 </header>
 <main>
 <article>
+  <nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">トップ</a><span aria-hidden="true">›</span><a href="/category/shikumi/">仕組みと安全</a><span aria-hidden="true">›</span><span aria-current="page">古い資料の送信をAIが止めた事例の解説｜「連絡帳」を1か所に決める考え方</span></nav>
   <h1>古い資料の送信をAIが止めた事例の解説｜「連絡帳」を1か所に決める考え方</h1>
   <p class="pr-disclosure"><strong>この記事にはプロモーション（広告）が含まれます</strong></p>
-  <p class="meta"><span class="chip">仕組みと安全</span><time>2026-12-06</time></p>
-  <h2>先に結論</h2>
+  <p class="meta"><span class="chip">仕組みと安全</span><time>2026-12-06</time><span class="reading-time">約5分</span></p>
+  <nav class="toc" aria-label="目次"><p class="toc-title">目次</p><ul><li class="toc-h2"><a href="#先に結論">先に結論</a></li>
+<li class="toc-h2"><a href="#どんな場面で役立つか">どんな場面で役立つか</a></li>
+<li class="toc-h2"><a href="#仕組み">仕組み</a></li>
+<li class="toc-h2"><a href="#頼み方の文例">頼み方の文例</a></li>
+<li class="toc-h2"><a href="#注意点">注意点</a></li>
+<li class="toc-h2"><a href="#向いている人-向いていない人">向いている人・向いていない人</a></li>
+<li class="toc-h2"><a href="#まとめ">まとめ</a></li></ul></nav>
+  <h2 id="先に結論">先に結論</h2>
 <p>AIに送信のような取り返しのつかない操作を任せるとき、止められるかどうかは「AIが最新の情報をどこで確かめるか」で決まります。この記事で紹介するのは、PCのClaude CodeとスマホのMuseという2つのAIが直接やり取りできない中で、Notionの「連絡帳」を1か所に決めておいたことで、古いチラシの送信の前に食い違いに気づき、利用者が送信を見送ったという公開事例です。連絡帳に「11/24の時間を追加したチラシへの差し替え」が残っていたから、メール文案v5との食い違いに気づけた、という話です。なお、Museがメール送信を技術的に強制停止したわけではありません。</p>
 <p>なお、これはみずきさん（@mzk_notion02）が2026年11月2日にXで公開した事例（https://x.com/mzk_notion02/status/2117172888478601707）をもとにした「解説」です。当サイト運営者自身の体験談として書いたものではありません。</p>
-<h2>どんな場面で役立つか</h2>
+<h2 id="どんな場面で役立つか">どんな場面で役立つか</h2>
 <ul>
 <li>AIにメールの送信や資料の送付を任せていて、古い版を送ってしまわないか心配</li>
 <li>PCとスマホで別のAIを使っていて、2つのAIが直接やり取りできない</li>
 <li>資料が差し替わったことを、AIが知らないまま文案が進んでしまう</li>
 </ul>
 <p>こうした場面では、AIの性能よりも「どこに最新の記録があるか」の方が効いてきます。記録を見る場所が決まっていないと、AIは古い情報のまま進んでしまいます。</p>
-<h2>仕組み</h2>
+<h2 id="仕組み">仕組み</h2>
 <p>この事例の仕組みは、大きく3つの部分からできています。</p>
 <p>1. PCではClaude Code、スマホではMuseを使う</p>
 <p>2. 2つのAIは直接やり取りできないので、間にNotionの「連絡帳」を置く</p>
 <p>3. 両方のAIが連絡帳に書いて、連絡帳を読んで動く</p>
 <p>ある朝の流れは、こうでした。Claude Codeがチラシを最新版（11/24の時間を追加したもの）に差し替え、そのことを連絡帳に報告しました。朝の連絡確認で連絡帳を読んだMuseは、先に渡されていたメール文案（v5）のままだと古いチラシが送られることに気づき、「それまで送るのは待ってもらえますか」と伝え、利用者が送信を見送りました。</p>
 <p>止まった決め手は、AIが賢かったからではなく、差し替えの記録が連絡帳に残っていたからです。連絡帳が1か所に決まっていて、両方のAIが同じ記録を見ていたから、文案とチラシの食い違いに気づけた、という仕組みです。なお、Notionとの接続は、標準のコネクターとして一律に提供されるとは限りません。実際の接続方法や権限設定は利用環境によって異なります。</p>
-<h2>頼み方の文例</h2>
+<h2 id="頼み方の文例">頼み方の文例</h2>
 <p>この考え方を自分の使い方に置き換えるなら、たとえばこんな頼み方から始められます。</p>
 <blockquote>資料が差し替わったら、Notionの「連絡帳」に「何を」「いつ」「どの版に変えたか」を必ず書いてください。メールを送る前には、まず連絡帳を読んで、文案と資料の版が合っているか確かめてください。合っていない場合は送らず、差分と根拠を示して私の承認を待ってください。あわせて、メール送信のコネクターの承認設定を有効にしておき、Museの注意喚起だけに依存しない運用にしてください。</blockquote>
 <p>大切なのは、連絡帳の場所と書き方を先に決めておくことです。「何を書くか」が決まっていない連絡帳は、読む側のAIにとっても探し物の多い場所になってしまいます。</p>
-<h2>注意点</h2>
+<h2 id="注意点">注意点</h2>
 <ul>
 <li>連絡帳に書かれていない差し替えは、AIには見えません。「書く」こと自体を習慣にしないと、この仕組みは働きません。差し替えた本人が書き忘れたら、連絡帳は古いままになります。</li>
 <li>送信の前に確認する、という線引きは、頼み方に入れておくのが安全です。AIが気づいて止めてくれた事例ではありますが、毎回必ず気づくとは限りません。取り返しのつかない操作は、最後に自分の確認を残しておくのが無難です。</li>
 <li>連絡帳には、相手の個人情報や仕事の内部情報が入る場合があります。誰に見える状態か、連携の範囲はどこまでかを確認してから使ってください。</li>
 <li>この記事は、公開された一つの事例の解説です。使うAIや連携の組み合わせによって、同じ仕組みがそのまま作れるとは限りません。実際の連携は、使う時点の公式の説明で確認してください。</li>
 </ul>
-<h2>向いている人・向いていない人</h2>
+<h2 id="向いている人-向いていない人">向いている人・向いていない人</h2>
 <p>向いているのは、複数のAIや複数の端末を使い分けていて、資料の版がずれると困る人です。逆に、AIを1台の端末で1つだけ使っていて、資料の差し替えも自分で把握できている場合は、連絡帳をわざわざ用意しなくても十分かもしれません。その場合は、資料が増えて管理が追いつかなくなったタイミングで思い出すくらいで十分です。</p>
-<h2>まとめ</h2>
+<h2 id="まとめ">まとめ</h2>
 <p>この事例の要点は、「AI同士をつなぐのではなく、記録を見る場所を1か所に決める」ことです。差し替えの記録が連絡帳に残っていて、両方のAIが同じ記録を見ていたから、送信の前に食い違いに気づけた。送信のような取り返しのつかない操作を任せるときは、AIの賢さに頼る前に、最新の記録がどこにあるかを決めておく。その1か所が、止まれるかどうかの分かれ目になります。</p>
+  <section class="related"><h2>関連記事</h2><ul><li><a href="/articles/invoice-before-confirmation/"><span class="chip">仕組みと安全</span><span class="related-title">請求書発行を任せるときの線引き｜金額が絡む操作は「発行前確認」</span><time>2026-12-03</time></a></li><li><a href="/articles/permissions-by-action/"><span class="chip">仕組みと安全</span><span class="related-title">AIに任せる前に知っておきたい権限設定｜読むだけと送信・購入を区別する</span><time>2026-12-02</time></a></li><li><a href="/articles/morning-schedule-auto/"><span class="chip">始め方</span><span class="related-title">毎朝の予定組みを定期実行に任せる｜カレンダーとToDoを時間順に</span><time>2026-12-06</time></a></li></ul></section>
+  <div class="share"><a class="share-x" href="https://x.com/intent/post?text=%E5%8F%A4%E3%81%84%E8%B3%87%E6%96%99%E3%81%AE%E9%80%81%E4%BF%A1%E3%82%92AI%E3%81%8C%E6%AD%A2%E3%82%81%E3%81%9F%E4%BA%8B%E4%BE%8B%E3%81%AE%E8%A7%A3%E8%AA%AC%EF%BD%9C%E3%80%8C%E9%80%A3%E7%B5%A1%E5%B8%B3%E3%80%8D%E3%82%921%E3%81%8B%E6%89%80%E3%81%AB%E6%B1%BA%E3%82%81%E3%82%8B%E8%80%83%E3%81%88%E6%96%B9&amp;url=https%3A//muse-katsuyo-blog.mujindo-shop.workers.dev/articles/shared-contact-book-stops-send/" target="_blank" rel="noopener">Xでシェアする</a></div>
   <aside class="x-follow">
     <p>この活用案は Xアカウント「Muse活用ログ」（<a href="https://x.com/muse_katsuyo" target="_blank" rel="noopener">@muse_katsuyo</a>）でも短い動画で紹介しています。</p>
   </aside>
@@ -74,9 +91,12 @@
     <a href="/privacy/">プライバシーポリシー</a>
     <a href="/disclaimer/">免責事項</a>
     <a href="/about/">運営者情報</a>
+    <a href="/feed.xml">RSS</a>
   </nav>
   <p>当サイトは、Amazonアソシエイト・プログラム等の参加を予定しています（詳細はプライバシーポリシーをご覧ください）。</p>
   <p>&copy; Muse活用ログ</p>
 </footer>
+<button id="back-to-top" type="button" aria-label="トップに戻る">↑ トップへ</button>
+<script src="/site.js" defer></script>
 </body>
 </html>

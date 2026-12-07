@@ -9,10 +9,12 @@
 <meta property="og:site_name" content="Muse活用ログ">
 <meta property="og:title" content="予約メールを渡すだけで旅程表が1枚に｜旅行前の確認を減らす活用案 | Muse活用ログ">
 <meta property="og:description" content="飛行機とホテルの予約メールから、予約番号・時刻・マップリンク入りの旅程表をまとめるAI活用案を、公開事例をもとに解説します。">
-<meta property="og:image" content="https://muse-katsuyo-blog.mujindo-shop.workers.dev/ogp.png">
+<meta property="og:image" content="https://muse-katsuyo-blog.mujindo-shop.workers.dev/ogp-itinerary-from-booking-emails.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muse-katsuyo-blog.mujindo-shop.workers.dev/ogp-itinerary-from-booking-emails.png">
 <meta name="twitter:site" content="@muse_katsuyo">
 <link rel="stylesheet" href="/style.css">
+<link rel="alternate" type="application/rss+xml" title="Muse活用ログ" href="/feed.xml">
 </head>
 <body>
 <header class="site-header">
@@ -25,38 +27,53 @@
     <a href="/category/dougu/">道具と学び</a>
     <a href="/about/">運営者情報</a>
   </nav>
+  <div class="font-size" role="group" aria-label="文字サイズ">
+    <span>文字サイズ</span>
+    <button type="button" data-font-size="normal" aria-pressed="true">標準</button>
+    <button type="button" data-font-size="large" aria-pressed="false">大</button>
+  </div>
 </header>
 <main>
 <article>
+  <nav class="breadcrumb" aria-label="パンくずリスト"><a href="/">トップ</a><span aria-hidden="true">›</span><a href="/category/katsuyo-an/">活用案</a><span aria-hidden="true">›</span><span aria-current="page">予約メールを渡すだけで旅程表が1枚に｜旅行前の確認を減らす活用案</span></nav>
   <h1>予約メールを渡すだけで旅程表が1枚に｜旅行前の確認を減らす活用案</h1>
   <p class="pr-disclosure"><strong>この記事にはプロモーション（広告）が含まれます</strong></p>
-  <p class="meta"><span class="chip">活用案</span><time>2026-12-02</time></p>
-  <h2>先に結論</h2>
+  <p class="meta"><span class="chip">活用案</span><time>2026-12-02</time><span class="reading-time">約3分</span></p>
+  <nav class="toc" aria-label="目次"><p class="toc-title">目次</p><ul><li class="toc-h2"><a href="#先に結論">先に結論</a></li>
+<li class="toc-h2"><a href="#どんな場面で役立つか">どんな場面で役立つか</a></li>
+<li class="toc-h2"><a href="#仕組みと頼み方">仕組みと頼み方</a></li>
+<li class="toc-h2"><a href="#注意点">注意点</a></li>
+<li class="toc-h2"><a href="#作った後の使い方">作った後の使い方</a></li>
+<li class="toc-h2"><a href="#向いている人-向いていない人">向いている人・向いていない人</a></li>
+<li class="toc-h2"><a href="#まとめ">まとめ</a></li></ul></nav>
+  <h2 id="先に結論">先に結論</h2>
 <p>旅行の予約は、飛行機は航空会社から、ホテルは予約サイトから、と別々にメールで届きます。出発前になると、そのメールを1通ずつ探し直すことになりがちです。この記事で紹介するのは、予約メールをAIアシスタント Muse に渡して、予約番号・時刻・マップリンク入りの旅程表を1枚にまとめてもらう活用案です。出発前の確認を、その1枚で済ませる形を目指します。</p>
 <p>これは公開されている活用事例をもとにした活用案の紹介で、当サイト運営者の体験談ではありません。</p>
-<h2>どんな場面で役立つか</h2>
+<h2 id="どんな場面で役立つか">どんな場面で役立つか</h2>
 <ul>
 <li>予約メールが受信箱のあちこちに散らばっている</li>
 <li>予約番号を聞かれる場面（チェックイン等）で、毎回メールを探している</li>
 <li>同行者に旅程を共有したいが、転送するメールが多すぎる</li>
 </ul>
-<h2>仕組みと頼み方</h2>
+<h2 id="仕組みと頼み方">仕組みと頼み方</h2>
 <p>やることは大きく2つです。予約に関するメールをAIに渡すこと、そして成果物の形を指定することです。</p>
 <blockquote>飛行機とホテルの予約メールから旅程表を作ってください。行きと帰りの便、宿泊先について、時刻・予約番号・場所へのマップリンクを1行ずつ入れてください。予約番号の一覧と、出発前の注意事項は最後にまとめてください。</blockquote>
 <p>公開事例では、頼んでいなかった予約番号の一覧や注意事項まで巻末に付いていたことが紹介されています。とはいえ、毎回同じ付属品が付くとは限らないので、欲しい項目は文例のように明示しておく方が確実です。</p>
-<h2>注意点</h2>
+<h2 id="注意点">注意点</h2>
 <ul>
 <li>旅程表は元の予約メールの「写し」です。便の時刻や予約番号のような大事な項目は、出発前に予約元のメールや公式サイトで裏を取ってください。欠航や時刻変更の通知は、元のメール側に届きます。また、毎回同じ構成の旅程表になるとは限りません。AIが補った地図や移動情報は、元のメールにあった情報とは分けて確認してください。</li>
 <li>予約番号は他人に見せない情報です。旅程表を共有する相手と範囲は選んでください。</li>
 <li>予約の変更やキャンセルそのものをAIに任せる話ではありません。この活用案は「まとめる」ところまでです。</li>
 </ul>
-<h2>作った後の使い方</h2>
+<h2 id="作った後の使い方">作った後の使い方</h2>
 <p>旅程表は、出発前に1回見て終わりではなく、当日の移動中に開くものとして作ると便利です。時刻の順に並べること、チェックインに必要な予約番号を便や宿泊先の行に入れること、集合場所や乗り換えのような当日に迷いやすい情報をマップリンクと一緒に置くことが、形のポイントです。</p>
 <p>同行者がいる場合は、旅程表を共有しておくと「次はどこだっけ」という確認が減ります。ただし先に書いた通り、予約番号は見せる相手を選ぶ情報です。共有用の表では予約番号を外す、という分け方もできます。</p>
-<h2>向いている人・向いていない人</h2>
+<h2 id="向いている人-向いていない人">向いている人・向いていない人</h2>
 <p>向いているのは、予約が3件以上に分かれている旅行や、出張のように確認の回数が多い移動です。日帰りで予約が1件だけなら、メールをそのまま開く方が早いかもしれません。</p>
-<h2>まとめ</h2>
+<h2 id="まとめ">まとめ</h2>
 <p>要点は、散らかった予約情報を「出発前に見る1枚」に置き換えることです。まとめる作業はAIに任せて、最終確認は元のメールで。この役割分担なら、旅行の準備の手間だけを減らせます。</p>
+  <section class="related"><h2>関連記事</h2><ul><li><a href="/articles/dm-summary-daily/"><span class="chip">活用案</span><span class="related-title">DMの要約を毎日の決まった時刻に残す｜未返信を埋もれさせない運用</span><time>2026-12-03</time></a></li><li><a href="/articles/progress-table-from-email/"><span class="chip">活用案</span><span class="related-title">依頼メールを「進行管理表」にまとめる頼み方｜Gmailとカレンダーをつなぐ活用案</span><time>2026-12-02</time></a></li><li><a href="/articles/scheduling-three-options/"><span class="chip">活用案</span><span class="related-title">会議の日程調整を3案まで絞ってもらう頼み方｜候補抽出とカレンダーの空き照合</span><time>2026-12-02</time></a></li></ul></section>
+  <div class="share"><a class="share-x" href="https://x.com/intent/post?text=%E4%BA%88%E7%B4%84%E3%83%A1%E3%83%BC%E3%83%AB%E3%82%92%E6%B8%A1%E3%81%99%E3%81%A0%E3%81%91%E3%81%A7%E6%97%85%E7%A8%8B%E8%A1%A8%E3%81%8C1%E6%9E%9A%E3%81%AB%EF%BD%9C%E6%97%85%E8%A1%8C%E5%89%8D%E3%81%AE%E7%A2%BA%E8%AA%8D%E3%82%92%E6%B8%9B%E3%82%89%E3%81%99%E6%B4%BB%E7%94%A8%E6%A1%88&amp;url=https%3A//muse-katsuyo-blog.mujindo-shop.workers.dev/articles/itinerary-from-booking-emails/" target="_blank" rel="noopener">Xでシェアする</a></div>
   <aside class="x-follow">
     <p>この活用案は Xアカウント「Muse活用ログ」（<a href="https://x.com/muse_katsuyo" target="_blank" rel="noopener">@muse_katsuyo</a>）でも短い動画で紹介しています。</p>
   </aside>
@@ -68,9 +85,12 @@
     <a href="/privacy/">プライバシーポリシー</a>
     <a href="/disclaimer/">免責事項</a>
     <a href="/about/">運営者情報</a>
+    <a href="/feed.xml">RSS</a>
   </nav>
   <p>当サイトは、Amazonアソシエイト・プログラム等の参加を予定しています（詳細はプライバシーポリシーをご覧ください）。</p>
   <p>&copy; Muse活用ログ</p>
 </footer>
+<button id="back-to-top" type="button" aria-label="トップに戻る">↑ トップへ</button>
+<script src="/site.js" defer></script>
 </body>
 </html>

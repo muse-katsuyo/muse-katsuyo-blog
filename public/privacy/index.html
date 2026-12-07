@@ -11,8 +11,10 @@
 <meta property="og:description" content="プライバシーポリシー">
 <meta property="og:image" content="https://muse-katsuyo-blog.mujindo-shop.workers.dev/ogp.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://muse-katsuyo-blog.mujindo-shop.workers.dev/ogp.png">
 <meta name="twitter:site" content="@muse_katsuyo">
 <link rel="stylesheet" href="/style.css">
+<link rel="alternate" type="application/rss+xml" title="Muse活用ログ" href="/feed.xml">
 </head>
 <body>
 <header class="site-header">
@@ -25,19 +27,24 @@
     <a href="/category/dougu/">道具と学び</a>
     <a href="/about/">運営者情報</a>
   </nav>
+  <div class="font-size" role="group" aria-label="文字サイズ">
+    <span>文字サイズ</span>
+    <button type="button" data-font-size="normal" aria-pressed="true">標準</button>
+    <button type="button" data-font-size="large" aria-pressed="false">大</button>
+  </div>
 </header>
 <main>
 <h1>プライバシーポリシー</h1>
-<h2>広告の配信について</h2>
+<h2 id="広告の配信について">広告の配信について</h2>
 <p>当サイトは、第三者配信の広告サービスおよびアフィリエイト・プログラムを利用する場合があります。広告配信事業者は、ユーザーの興味に応じた広告を表示するために Cookie を使用することがあります。</p>
 <p>当サイトは、Amazon.co.jp を宣伝しリンクすることによってサイトが紹介料を獲得できる手段を提供することを目的に設定されたアフィリエイトプログラムである、Amazonアソシエイト・プログラムへの参加を予定しています。</p>
-<h2>アクセス解析について</h2>
+<h2 id="アクセス解析について">アクセス解析について</h2>
 <p>当サイトでは、サイトの利用状況を把握するためにアクセス解析ツールを使用する場合があります。収集される情報は匿名化され、個人を特定するものではありません。</p>
-<h2>個人情報の利用目的</h2>
+<h2 id="個人情報の利用目的">個人情報の利用目的</h2>
 <p>お問い合わせ等で取得した個人情報は、回答や必要な連絡のためにのみ利用し、それ以外の目的では利用しません。</p>
-<h2>免責事項</h2>
+<h2 id="免責事項">免責事項</h2>
 <p>免責事項については <a href="/disclaimer/">免責事項</a> のページをご覧ください。</p>
-<h2>改定</h2>
+<h2 id="改定">改定</h2>
 <p>本ポリシーは、必要に応じて予告なく改定する場合があります。</p>
 </main>
 <footer>
@@ -45,9 +52,12 @@
     <a href="/privacy/">プライバシーポリシー</a>
     <a href="/disclaimer/">免責事項</a>
     <a href="/about/">運営者情報</a>
+    <a href="/feed.xml">RSS</a>
   </nav>
   <p>当サイトは、Amazonアソシエイト・プログラム等の参加を予定しています（詳細はプライバシーポリシーをご覧ください）。</p>
   <p>&copy; Muse活用ログ</p>
 </footer>
+<button id="back-to-top" type="button" aria-label="トップに戻る">↑ トップへ</button>
+<script src="/site.js" defer></script>
 </body>
 </html>
