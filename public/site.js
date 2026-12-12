@@ -68,3 +68,16 @@
     });
   }
 })();
+
+// Pageview counter: sends only the page path (no cookies, no identifiers).
+(function () {
+  try {
+    var url = "https://sns-widget.pixia-support.workers.dev/blog-pv/xNpxC_lw3N6V_j303P-RLWfz";
+    var body = JSON.stringify({ path: location.pathname });
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon(url, new Blob([body], { type: "application/json" }));
+    } else {
+      fetch(url, { method: "POST", body: body, headers: { "Content-Type": "application/json" }, keepalive: true });
+    }
+  } catch (e) { /* ignore */ }
+})();
