@@ -96,6 +96,8 @@ def related_html(current, articles):
 
 def inline(s):
     s = html.escape(s)
+    s = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)",
+               r'<img src="\2" alt="\1" loading="lazy" style="max-width:100%;height:auto;border-radius:12px;display:block;margin:1em auto">', s)
     s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', s)
     s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
@@ -143,7 +145,7 @@ def main():
                            reading_time=f"約{reading_minutes(body_md)}分",
                            toc=toc_html(headings), related=related_html(meta, articles),
                            share_url=share_url, body=body_html)
-        page = base.replace("{{title}}", meta.get("title","")).replace("{{description}}", meta.get("description","")).replace("{{og_image}}", SITE + "/ogp-" + meta["slug"] + ".png").replace("{{body}}", body_html)
+        page = base.replace("{{title}}", meta.get("title","")).replace("{{description}}", meta.get("description","")).replace("{{og_image}}", meta.get("og_image") or (SITE + "/ogp-" + meta["slug"] + ".png")).replace("{{body}}", body_html)
         dest = OUT/"articles"/meta["slug"]; dest.mkdir(parents=True, exist_ok=True)
         (dest/"index.html").write_text(page, encoding="utf-8")
     pages = []
