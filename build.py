@@ -174,7 +174,7 @@ def main():
             '<p>Museに何を任せられるか、まずこの3本から。最初に読むなら、任せる前の権限設定の記事がおすすめです。</p>'
             '<div class="post-list">\n' + "\n".join(card(a) for a in starters) + "\n</div></section>")
     index_body = hero + "\n" + start_body + '\n<h2 class="list-heading">すべての記事</h2>\n<div class="post-list">\n' + cards + "\n</div>"
-    (OUT/"index.html").write_text(base.replace("{{title}}","トップ").replace("{{description}}","Muse活用ログ").replace("{{og_image}}", OG_DEFAULT).replace("{{body}}", index_body), encoding="utf-8")
+    (OUT/"index.html").write_text(base.replace("{{title}}","トップ").replace("{{description}}","AIアシスタント Muse の活用を発信する『Muse活用ログ』の記録ブログ。XとYouTubeで発信した活用案やニュースを、週ごとにまとめて残しています。活用案の解説記事も、こちらで読み返せます").replace("{{og_image}}", OG_DEFAULT).replace("{{body}}", index_body), encoding="utf-8")
     items = []
     for a in ordered:
         link = f"{SITE}/articles/{a['slug']}/"
@@ -185,7 +185,7 @@ def main():
             "<pubDate>" + pub + "</pubDate></item>")
     feed = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n<channel>\n'
             "<title>Muse活用ログ</title><link>" + SITE + "/</link>"
-            "<description>Museの活用を、初心者向けに解説する個人ブログ</description>"
+            "<description>AIアシスタント Muse の活用を発信する『Muse活用ログ』の記録ブログ。XとYouTubeで発信した活用案やニュースを、週ごとにまとめて残しています。活用案の解説記事も、こちらで読み返せます</description>"
             "<language>ja</language>\n" + "\n".join(items) + "\n</channel>\n</rss>")
     (OUT/"feed.xml").write_text(feed, encoding="utf-8")
     for label, cslug in CATEGORY_SLUGS.items():
