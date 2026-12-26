@@ -165,8 +165,8 @@ def main():
     ordered = sorted(articles, key=lambda a: a.get("date",""), reverse=True)
     cards = "\n".join(card(a) for a in ordered)
     hero = ('<section class="hero"><p class="hero-label">MUSE KATSUYO LOG</p>'
-            '<h1>Museの活用を、初心者向けに。</h1>'
-            '<p>MetaのAIアシスタント Muse の活用案と仕組みを、公開事例と公式情報をもとに解説します。</p></section>')
+            '<h1>発信した活用案とニュースを、記録に残す。</h1>'
+            '<p>AIアシスタント Muse の活用を発信する『Muse活用ログ』の記録ブログです。XとYouTubeで発信した活用案やニュースを、週ごとにまとめて残しています。活用案の解説記事も、こちらで読み返せます。</p></section>')
     starter_order = {"permissions-by-action": 0, "progress-table-from-email": 1, "morning-schedule-auto": 2}
     starters = sorted([a for a in ordered if a.get("slug") in starter_order],
                       key=lambda a: starter_order[a["slug"]])
